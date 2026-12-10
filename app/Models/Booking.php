@@ -9,9 +9,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Booking extends Model
 {
     public const STATUS_PENDING = 'menunggu_pembayaran';
+
     public const STATUS_PAID = 'lunas';
+
     public const STATUS_EXPIRED = 'kedaluwarsa';
+
     public const STATUS_FAILED = 'gagal';
+
     public const STATUS_CANCELLED = 'dibatalkan';
 
     protected $fillable = [
