@@ -4,6 +4,42 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #14213D;
+    --color-ink-soft: #33415C;
+    --color-muted: #5C6B85;
+    --color-brand: #1D63C9;
+    --color-brand-dark: #144A99;
+    --color-brand-soft: #EAF2FD;
+    --color-sky: #E7F0FB;
+    --color-sun: #FFC83D;
+    --color-cloud: #F6F9FD;
+    --color-chip: #F1F5FB;
+    --color-line: #D5DEEB;
 }
+
+@keyframes naik { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
+@keyframes melayang { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes zoom { from { transform: scale(1.08) } to { transform: scale(1) } }
+
+@utility muncul { animation: naik .8s cubic-bezier(.2,.7,.2,1) both; }
+@utility tunda-1 { animation-delay: .12s; }
+@utility tunda-2 { animation-delay: .24s; }
+@utility tunda-3 { animation-delay: .36s; }
+@utility melayang { animation: melayang 5s ease-in-out infinite; }
+@utility melayang-2 { animation: melayang 6s ease-in-out .8s infinite; }
+@utility zoom-masuk { animation: zoom 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@utility kotak {
+    transition: transform .35s ease, box-shadow .35s ease;
+    &:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgb(29 99 201 / .16); }
+}
+@utility tombol {
+    transition: transform .2s ease, filter .2s ease;
+    &:hover { transform: translateY(-2px); filter: brightness(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+[x-cloak] { display: none !important; }
